@@ -1,11 +1,19 @@
 class Solution:
-    def thirdMax(self, nums: list[int]) -> int:        
-        sorted_lst = list(sorted(set(nums)))
+    def thirdMax(self, nums: list[int]) -> int:
+        first = second = third = float("-inf")
+        for num in nums:
+            if num > first: 
+                third = second
+                second = first
+                first = num
+            elif first > num > second:
+                third = second
+                second = num
+            elif second > num > third:
+                third = num
 
-        if len(sorted_lst) >= 3:
-            return sorted_lst[-3]
+        if third != float("-inf"):
+            return third
         else:
-            return sorted_lst[-1]
+            return first
             
-
-        
