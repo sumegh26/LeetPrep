@@ -1,12 +1,15 @@
 class Solution:
     def fib(self, n: int) -> int:
 
-        #Base cases
-        if n==1:
-            return 1
-        if n==0:
-            return 0
-            
-        #recursive case
-        return self.fib(n-1) + self.fib(n-2)
+        a=0
+        b=1
+        result = 0
+
+        for _ in range(n):
+            temp = a+b
+            a = b
+            b = temp
+
+        return a
+
             
